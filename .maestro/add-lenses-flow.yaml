@@ -1,0 +1,18 @@
+appId: com.lensreminder
+---
+- tapOn:
+    id: 'NO_LENSES.ADD_BUTTON'
+- assertVisible:
+   text: 'Добавить линзы'
+- tapOn:
+    id: 'ADD_LENSES_PAGE.SAVE_BUTTON'
+- tapOn:
+    id: 'ADD_LENSES_PAGE.NAME_INPUT'
+- inputText: ${LENS_NAME}
+- pressKey: "enter"
+- tapOn:
+    id: 'ADD_LENSES_PAGE.DAYS_INPUT'
+- inputText: ${LENS_DAYS}
+- pressKey: "enter"
+- tapOn:
+    id: 'ADD_LENSES_PAGE.SAVE_BUTTON'

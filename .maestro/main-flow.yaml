@@ -1,0 +1,6 @@
+appId: com.lensreminder
+---
+- runFlow:
+    file: main-and-history-page-flow.yaml
+- runFlow:
+    file: lenses-page-flow.yaml

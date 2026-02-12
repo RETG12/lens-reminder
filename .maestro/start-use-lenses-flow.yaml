@@ -1,0 +1,24 @@
+appId: com.lensreminder
+---
+- tapOn:
+    id: 'MAIN_PAGE.NO_PERIOD_PANEL.START_BUTTON'
+- assertVisible:
+    text: 'Начало использования линз'
+- tapOn:
+    id: 'START_USE_LENSES_PAGE.APPLY_BUTTON'
+- assertVisible:
+    text: 'Начало использования линз'
+- tapOn:
+    id: 'START_USE_LENSES_PAGE.DATE_BUTTON'
+- assertVisible:
+    text: 'Выберите дату'
+- tapOn:
+    text: 'Выбрать'
+- tapOn:
+    text: 'Выберите линзы'
+- tapOn:
+    text: 'Test'
+- tapOn:
+    id: 'START_USE_LENSES_PAGE.APPLY_BUTTON'
+- assertVisible:
+    id: 'MAIN_PAGE.FINISH_PERIOD_BUTTON'

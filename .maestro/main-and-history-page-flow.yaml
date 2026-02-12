@@ -1,0 +1,36 @@
+appId: com.lensreminder
+---
+- launchApp
+- assertVisible:
+    text: 'Линзы не добавлены'
+- runFlow:
+    file: add-lenses-flow.yaml
+    env:
+      LENS_NAME: 'Test'
+      LENS_DAYS: '7'
+- assertVisible:
+    text: 'Линзы не используются'
+- tapOn:
+    id: 'NAV_TABS.HISTORY'
+- assertVisible:
+    text: 'У вас еще нет истории использования линз'
+- tapOn:
+    id: 'NAV_TABS.MAIN'
+- runFlow:
+    file: start-use-lenses-flow.yaml
+- tapOn:
+    id: 'MAIN_PAGE.FINISH_PERIOD_BUTTON'
+- assertVisible:
+    text: 'Линзы не используются'
+- tapOn:
+    id: 'NAV_TABS.HISTORY'
+- assertVisible:
+    text: 'Test'
+- tapOn:
+    id: 'PERIOD_HISTORY_PAGE.REMOVE_PERIOD_BUTTON_Test'
+- tapOn:
+    text: 'Подтвердить'
+- assertVisible:
+    text: 'У вас еще нет истории использования линз'
+- runFlow:
+    file: clear-data-flow.yaml

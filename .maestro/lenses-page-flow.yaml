@@ -1,0 +1,22 @@
+appId: com.lensreminder
+---
+- launchApp
+- tapOn:
+    id: 'NAV_TABS.LENSES'
+- assertVisible:
+    text: 'Линзы не добавлены'
+- runFlow:
+    file: add-lenses-flow.yaml
+    env:
+      LENS_NAME: 'Test'
+      LENS_DAYS: '7'
+- assertVisible:
+    text: 'Test'
+- tapOn:
+    id: 'LENSES_PAGE.REMOVE_LENS_BUTTON_Test'
+- tapOn:
+    text: 'Подтвердить'
+- assertVisible:
+    text: 'Линзы не добавлены'
+- runFlow:
+    file: clear-data-flow.yaml
